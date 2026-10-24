@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Leaderboard</h1>
+    <p class="muted">Ranked by points, then by name.</p>
+  </div>
+</section>
+
+{% if scores %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col" class="num">Solved</th><th scope="col" class="num">Points</th></tr>
+    </thead>
+    <tbody>
+      {% for username, points, solves in scores %}
+      <tr {% if current_user and current_user.username == username %}class="row-me"{% endif %}>
+        <td>{{ loop.index }}</td>
+        <td>{{ username }}</td>
+        <td class="num">{{ solves }}</td>
+        <td class="num">{{ points }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <p class="empty">No players yet.</p>
+{% endif %}
+{% endblock %}

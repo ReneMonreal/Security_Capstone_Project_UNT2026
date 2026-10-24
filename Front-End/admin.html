@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Admin · Challenges{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Manage challenges</h1>
+    <p class="muted">Flags are stored hashed; you can't view a flag after saving it.</p>
+  </div>
+</section>
+
+<div class="admin-layout">
+  <section class="panel">
+    <h2>New challenge</h2>
+    <form method="post" action="{{ url_for('admin_challenges') }}" class="stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" required maxlength="100">
+
+      <label for="category">Category</label>
+      <input id="category" name="category" type="text" required maxlength="40" list="category-list" placeholder="e.g. Cryptography">
+      <datalist id="category-list">
+        {% for cat in challenges|map(attribute='category')|unique|sort %}<option value="{{ cat }}">{% endfor %}
+      </datalist>
+
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="5" required maxlength="3000"></textarea>
+
+      <label for="points">Points</label>
+      <input id="points" name="points" type="number" min="1" max="10000" value="100" required>
+
+      <label for="flag">Flag</label>
+      <input id="flag" name="flag" type="text" required maxlength="200" pattern="CTF\{.+\}" placeholder="CTF{...}" autocomplete="off" spellcheck="false" aria-describedby="flag-help">
+      <p id="flag-help" class="help">Must start with <code>CTF{</code> and end with <code>}</code>.</p>
+
+      <button type="submit" class="btn">Create challenge</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Existing challenges ({{ challenges|length }})</h2>
+    {% if challenges %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Category</th><th scope="col" class="num">Points</th><th scope="col" class="num">Solves</th></tr>
+        </thead>
+        <tbody>
+          {% for c in challenges %}
+          <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.title }}</td>
+            <td>{{ c.category }}</td>
+            <td class="num">{{ c.points }}</td>
+            <td class="num">{{ c.solves|length }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="empty">No challenges yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

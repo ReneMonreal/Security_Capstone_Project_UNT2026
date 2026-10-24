@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Create your account</h1>
+  <p class="muted">Learn the concepts, then capture the flags.</p>
+
+  <form method="post" action="{{ url_for('register') }}" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required
+           minlength="3" maxlength="40" pattern="[A-Za-z0-9_]{3,40}" aria-describedby="username-help" autofocus>
+    <p id="username-help" class="help">3–40 letters, numbers, or underscores.</p>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" required
+           minlength="12" aria-describedby="password-help">
+    <p id="password-help" class="help">At least 12 characters. A passphrase works well.</p>
+
+    <button type="submit" class="btn">Create account</button>
+  </form>
+
+  <p class="muted small">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}

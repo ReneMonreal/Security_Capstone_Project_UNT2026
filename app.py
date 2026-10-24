@@ -72,7 +72,13 @@ def seed_challenges():
         db.session.commit()
 
 def create_app(test_config=None):
-    app = Flask(__name__)
+    base = os.path.dirname(os.path.abspath(__file__))
+    app = Flask(
+        __name__,
+        template_folder=os.path.join(base, 'Front-End'),
+        static_folder=os.path.join(base, 'Front-End', 'static'),
+        static_url_path='/static',
+    )
     app.config.update(
         SECRET_KEY=os.environ.get('SECRET_KEY') or secrets.token_hex(32),
         SQLALCHEMY_DATABASE_URI=os.environ.get('DATABASE_URL', 'sqlite:///ctf.db'),

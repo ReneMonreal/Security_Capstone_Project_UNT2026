@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set total = challenges|length %}
+{% set solved = solved_ids|length %}
+
+<section class="page-head">
+  <div>
+    <h1>Welcome back, {{ user.username }}</h1>
+    <p class="muted">Choose a challenge, find the flag, and submit it below.</p>
+  </div>
+  <dl class="stats">
+    <div><dt>Points</dt><dd>{{ points }}</dd></div>
+    <div><dt>Solved</dt><dd>{{ solved }} / {{ total }}</dd></div>
+  </dl>
+</section>
+
+<section class="progress-block" aria-label="Overall progress">
+  <label for="overall-progress">Overall progress</label>
+  <progress id="overall-progress" value="{{ solved }}" max="{{ total if total else 1 }}">{{ solved }} of {{ total }}</progress>
+</section>
+
+{% if not challenges %}
+  <p class="empty">No challenges yet. Check back soon.</p>
+{% endif %}
+
+{% for category, items in challenges|groupby('category') %}
+<section class="category">
+  <h2>{{ category }}</h2>
+  <div class="grid">
+    {% for c in items|sort(attribute='points') %}
+    {% set is_solved = c.id in solved_ids %}
+    <article class="card {% if is_solved %}card-solved{% endif %}">
+      <header class="card-head">
+        <h3>{{ c.title }}</h3>
+        <span class="badge">{{ c.points }} pts</span>
+      </header>
+      <p class="card-body">{{ c.description }}</p>
+
+      {% if is_solved %}
+        <p class="solved-tag">&#10003; Solved</p>
+      {% else %}
+        <form method="post" action="{{ url_for('submit_flag', challenge_id=c.id) }}" class="flag-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label for="flag-{{ c.id }}" class="visually-hidden">Flag for {{ c.title }}</label>
+          <input id="flag-{{ c.id }}" name="flag" type="text" placeholder="CTF{...}" required maxlength="200" autocomplete="off" spellcheck="false">
+          <button type="submit" class="btn">Submit</button>
+        </form>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}
