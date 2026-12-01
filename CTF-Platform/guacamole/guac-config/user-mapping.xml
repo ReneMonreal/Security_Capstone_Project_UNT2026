@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<user-mapping>
+    <authorize username="usera" password="TestPassword123">
+        <connection name="Kali Terminal">
+            <protocol>ssh</protocol>
+            <param name="hostname">192.168.182.3</param>
+            <param name="port">22</param>
+            <param name="username">kali</param>
+            <param name="password">kali</param>
+        </connection>
+        <connection name="Kali Desktop">
+            <protocol>rdp</protocol>
+            <param name="hostname">192.168.182.3</param>
+            <param name="port">3389</param>
+            <param name="username">kali</param>
+            <param name="password">kali</param>
+            <param name="ignore-cert">true</param>
+        </connection>
+    </authorize>
+</user-mapping>
