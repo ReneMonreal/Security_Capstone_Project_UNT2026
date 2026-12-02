@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Kali Lab{% endblock %}
+{% block content %}
+<section id="lab" class="lab" data-csrf="{{ csrf_token }}">
+  <div class="page-head">
+    <div>
+      <h1>Kali Linux Lab</h1>
+      <p class="muted">Your machine saves automatically when you leave this page.
+        <strong>Reset to fresh</strong> wipes it back to a clean install.</p>
+    </div>
+    <p class="lab-status">Status: <strong id="vm-status" role="status" aria-live="polite">Checking…</strong></p>
+  </div>
+
+  <div class="lab-actions">
+    <button id="vm-launch" type="button" class="btn">Launch Kali</button>
+    <button id="vm-leave"  type="button" class="btn btn-ghost" disabled>Save &amp; leave</button>
+    <button id="vm-reset"  type="button" class="btn btn-ghost" disabled>Reset to fresh</button>
+    <button id="vm-full"   type="button" class="btn btn-ghost" hidden>Full screen</button>
+  </div>
+
+  <iframe id="vm-frame" class="lab-frame" title="Kali Linux desktop" hidden></iframe>
+</section>
+<script src="{{ url_for('static', filename='lab.js') }}" defer></script>
+{% endblock %}
