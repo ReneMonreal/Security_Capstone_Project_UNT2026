@@ -1,0 +1,13 @@
+/* Append to Front-End/static/style.css (inline styles are blocked by the CSP). */
+.lab-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.lab-status  { margin: 0; }
+.lab-frame   {
+  display: block;
+  width: 100%;
+  height: 75vh;
+  min-height: 480px;
+  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  background: #000;
+}
+.lab-frame[hidden] { display: none; }

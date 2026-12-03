@@ -1,0 +1,24 @@
+# Infrastructure that is always on: the front network + the gateway.
+# Kali containers are NOT listed here. Flask creates, per user:
+#   - an internal network  ctf-lab-u<ID>   (10.77.x.x/28, no internet, no host route)
+#   - a container          kali-u<ID>      attached ONLY to that network
+# and plugs the gateway into that user's network so it can stream the desktop.
+#
+#   docker compose up -d --build
+name: ctf
+
+services:
+  gateway:
+    build: ./infra/gateway
+    container_name: ctf-gateway
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"        # reachable from this Mac only (not your LAN)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - ctf-front
+
+networks:
+  ctf-front:
+    name: ctf-front

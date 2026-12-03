@@ -8,6 +8,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, ses
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import UniqueConstraint
 from werkzeug.security import generate_password_hash, check_password_hash
+import vm
 
 db = SQLAlchemy()
 
@@ -177,6 +178,11 @@ def create_app(test_config=None):
             flash('Incorrect flag. Try again!', 'error')
         return redirect(url_for('dashboard'))
 
+    @app.get('/lab')
+    @login_required
+    def lab():
+        return render_template('lab.html')
+
     @app.get('/leaderboard')
     @login_required
     def leaderboard():
@@ -204,6 +210,8 @@ def create_app(test_config=None):
                 flash('Challenge created!', 'success')
                 return redirect(url_for('admin_challenges'))
         return render_template('admin.html', challenges=Challenge.query.all())
+
+    vm.init_app(app)
 
     with app.app_context():
         db.create_all()

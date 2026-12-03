@@ -19,6 +19,7 @@
       <nav aria-label="Main">
         {% if current_user %}
           <a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+          <a href="{{ url_for('lab') }}" {% if request.endpoint == 'lab' %}aria-current="page"{% endif %}>Kali Lab</a>
           <a href="{{ url_for('leaderboard') }}" {% if request.endpoint == 'leaderboard' %}aria-current="page"{% endif %}>Leaderboard</a>
           {% if current_user.is_admin %}
             <a href="{{ url_for('admin_challenges') }}" {% if request.endpoint == 'admin_challenges' %}aria-current="page"{% endif %}>Admin</a>
